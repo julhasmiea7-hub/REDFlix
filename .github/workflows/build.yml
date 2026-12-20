@@ -1,3 +1,4 @@
+
 name: REDFlix APK Build
 
 on:
@@ -28,7 +29,16 @@ jobs:
           packages: ''
 
       - name: Install Android SDK
-        run: sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;36.0.0"
+        run: |
+          sdkmanager "platform-tools" "platforms;android-37.0" "build-tools;36.0.0"
+
+      - name: Fix Android 37 SDK Compatibility
+        run: |
+          SDK_ROOT="${ANDROID_SDK_ROOT:-$ANDROID_HOME}"
+          if [ ! -e "$SDK_ROOT/platforms/android-37" ]; then
+            ln -s "$SDK_ROOT/platforms/android-37.0" "$SDK_ROOT/platforms/android-37"
+          fi
+          ls -la "$SDK_ROOT/platforms/"
 
       - name: Build REDFlix APK
         run: |
@@ -41,3 +51,4 @@ jobs:
         with:
           name: REDFlix-APK
           path: android/app/build/outputs/apk/debug/app-debug.apk
+          
