@@ -1,0 +1,13 @@
+{
+  "appId": "com.julhas.redflix",
+  "appName": "REDFlix",
+  "webDir": "www",
+  "server": {
+    "url": "https://redflix.st/",
+    "cleartext": false,
+    "allowNavigation": [
+      "redflix.st",
+      "*.redflix.st"
+    ]
+  }
+}
