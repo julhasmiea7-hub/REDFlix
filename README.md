@@ -1,4 +1,4 @@
-cd ~/REDFlix && cat > README.md << 'EOF'
+
 # REDFlix
 
 Android app for [redflix.st](https://redflix.st/) built with Capacitor.
